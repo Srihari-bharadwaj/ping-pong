@@ -3,6 +3,8 @@ from game.game_engine import GameEngine
 
 # Initialize pygame/Start application
 pygame.init()
+# Initialize mixer explicitly so sound loading works reliably
+pygame.mixer.init()
 
 # Screen dimensions
 WIDTH, HEIGHT = 800, 600
@@ -21,6 +23,7 @@ FPS = 60
 engine = GameEngine(WIDTH, HEIGHT)
 
 def main():
+    engine.display_menu(SCREEN)
     running = True
     while running:
         SCREEN.fill(BLACK)

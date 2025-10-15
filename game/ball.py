@@ -15,21 +15,38 @@ class Ball:
         self.velocity_y = random.choice([-3, 3])
 
     def move(self):
+        """Move the ball and bounce off top/bottom walls."""
         self.x += self.velocity_x
         self.y += self.velocity_y
 
+        # Bounce off top and bottom
         if self.y <= 0 or self.y + self.height >= self.screen_height:
             self.velocity_y *= -1
 
     def check_collision(self, player, ai):
-        if self.rect().colliderect(player.rect()) or self.rect().colliderect(ai.rect()):
+        """Check for paddle collisions after movement and adjust position."""
+        ball_rect = self.rect()
+        player_rect = player.rect()
+        ai_rect = ai.rect()
+
+        # Player paddle collision
+        if ball_rect.colliderect(player_rect) and self.velocity_x < 0:
             self.velocity_x *= -1
+            # Push ball outside paddle to prevent "sticking"
+            self.x = player_rect.right
+
+        # AI paddle collision
+        elif ball_rect.colliderect(ai_rect) and self.velocity_x > 0:
+            self.velocity_x *= -1
+            self.x = ai_rect.left - self.width
 
     def reset(self):
+        """Reset the ball to the center."""
         self.x = self.original_x
         self.y = self.original_y
         self.velocity_x *= -1
         self.velocity_y = random.choice([-3, 3])
 
     def rect(self):
+        """Return pygame.Rect for the ball."""
         return pygame.Rect(self.x, self.y, self.width, self.height)
