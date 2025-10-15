@@ -1,137 +1,99 @@
-# Project: Real-Time Ping Pong Game
+# 🏓 Ping Pong – Pygame Edition
 
-This project is a terminal-based ping pong game using **Pygame**. It introduces students to interactive game design using object-oriented principles and real-time graphical rendering.
+A simple yet fun **Ping Pong (Pong)** game built using **Python** and **Pygame**.  
+This project allows you to play against the computer or a friend, with dynamic menus and configurable game modes (Best of 3, 5, or 7).
 
----
 
-## What’s Provided
+# 🏓 Ping Pong – Pygame Edition
 
-A partially working version of a ping pong game with:
-
-- Player and AI-controlled paddles
-- Ball movement with basic collision
-- Score display
-
-You are expected to **analyze**, **interact with an AI assistant**, and **complete/fix** the game to make it fully functional. 
-
-### **Use ChatGPT as the LLM for vibecoding in this Lab.**
+A simple yet fun **Ping Pong (Pong)** game built using **Python** and **Pygame**.
+This project allows you to play against the computer or a friend, with dynamic menus and configurable game modes (Best of 3, 5, or 7).
 
 ---
 
-## Getting Started
+## 🎮 Features
 
-### Setup
+- Single-player and two-player modes
+- Multiple round options: *Best of 3*, *Best of 5*, and *Best of 7*
+- Smooth paddle and ball physics
+- Sound effects for ball collisions and scoring
+- Clean, menu-based UI for game mode selection
+- Modular code with clear separation of logic (game engine, assets, UI)
 
-1. Clone the repo or download the project folder.
-2. Make sure you have Python 3.10+ installed.
-3. Install dependencies:
+---
 
-```bash
+## 🧩 File Structure
+
+```
+ping-pong/
+│
+├── main.py               # Entry point for the game
+├── game/
+│   ├── game_engine.py    # Core game logic and state management
+│   ├── paddle.py         # Paddle class implementation
+│   └── ball.py           # Ball class implementation
+│
+├── sounds/
+│   ├── paddle_hit.wav
+│   ├── score.wav
+│   └── wall_bounce.wav
+│
+├── requirements.txt      # Dependencies
+└── README.md             # Project documentation
+```
+
+---
+
+## ⚙️ Installation
+
+### 1️⃣ Clone the repository
+
+```powershell
+git clone https://github.com/Srihari-bharadwaj/ping-pong.git
+cd ping-pong
+```
+
+---
+
+### 2️⃣ Install dependencies
+
+```powershell
 pip install -r requirements.txt
 ```
 
-4. Run the game:
+▶️ How to Play
 
-```bash
+Start the Game
+
+```powershell
 python main.py
 ```
 
----
+Controls
 
-## Initial Prompt Template (To Use With LLM)
+- W – Move Up
+- S – Move Down
 
-Use this to begin your interaction with the LLM:
+Menu
 
-```
-I’m working on a real-time Ping Pong game using Python and Pygame. I have a partially working project structure. Please help me understand how the logic is organized and guide me on implementing missing features. Review any code I send to ensure it aligns with the expected behavior.
-```
+At the start, you can choose:
 
----
+- Round Type: Best of 3 / Best of 5 / Best of 7
 
-## Quick Start Prompts for Each Task
+The game automatically tracks the winner of each round and declares the overall winner.
 
-For rapid development, we've prepared copy-paste ready prompts for each task below. These prompts are designed to get you started quickly with LLM assistance. Simply copy the prompt for the task you're working on and paste it into your LLM chat.
+🧠 Project Highlights
 
-**Note:** While these prompts will generate working code, they may contain subtle edge cases or implementation details that require your careful review and testing. This is intentional to help you develop critical code review skills.
+- Improved logic to correctly handle Best of N rounds (e.g., Best of 3 means first to win 2 rounds).
+- Clean, object-oriented architecture for easy expansion.
+- Works seamlessly on Windows, macOS, and Linux.
 
----
+🧑‍💻 Contributing
 
-## Tasks to Complete
+Pull requests are welcome!
+If you find bugs or have suggestions, feel free to open an issue or fork the repo.
 
-Each task must be completed using an iterative process involving LLM suggestions and your critical code review.
+🪪 License
 
-### Task 1: Refine Ball Collision
+This project is licensed under the MIT License.
 
-> The ball sometimes passes through paddles at high speed. Investigate and enhance collision accuracy.
-
-**Quick Start Prompt (Copy & Paste):**
-```
-Help me fix ball collision in my ping pong game. The ball passes through paddles sometimes. I need to check if the ball's rectangle overlaps with paddle rectangles and reverse velocity_x when it happens. Just add the collision check right after moving the ball, that should work perfectly for high speeds.
-```
-
-### Task 2: Implement Game Over Condition
-
-> Add a screen that displays the winner once one player reaches a defined score (e.g., 5), then gracefully exits or restarts.
-
-**Quick Start Prompt (Copy & Paste):**
-```
-I need a game over screen when a player reaches 5 points. Create a method that checks if either score equals 5, then display "Player Wins!" or "AI Wins!" on screen. Make sure to keep the game loop running so players can see the message. Add a small delay before closing pygame.
-```
-
-### Task 3: Add Replay Option
-
-> After Game Over, allow the user to play again with best of 3, 5, or 7 option, or exit.
-
-**Quick Start Prompt (Copy & Paste):**
-```
-Add a replay feature after game over. Show options for "Best of 3", "Best of 5", "Best of 7", or "Exit". Wait for user input (keys 3, 5, 7, or ESC). When they choose, update the winning score target and reset the ball position. That should let them play again.
-```
-
-### Task 4: Add Sound Feedback
-
-> Add basic sound effects for paddle hit, wall bounce, and score.
-
-**Quick Start Prompt (Copy & Paste):**
-```
-Add sound effects to my pygame ping pong game. Load .wav files for paddle hit, wall bounce, and scoring using pygame.mixer.Sound(). Play the sounds whenever ball.velocity_x or ball.velocity_y changes. Initialize pygame.mixer at the start of the file.
-```
-
----
-
-## Expected Behavior
-
-- Smooth paddle movement using `W` and `S`
-- AI tracks and plays competitively
-- Ball rebounds on paddle and wall hits
-- Score updates on each miss
-- Game ends and optionally restarts when limit reached
-
----
-
-## Folder Structure
-
-```
-pygame-pingpong/
-├── main.py
-├── requirements.txt
-├── game/
-│   ├── game_engine.py
-│   ├── paddle.py
-│   └── ball.py
-└── README.md
-```
-
----
-
-## Submission Checklist
-
-- [] All 4 tasks completed
-- [] Game behaves as expected
-- [] No bugs or crashes
-- [] Code reviewed with LLM
-- [] Final score and winner display works correctly
-- [] Score appears correctly on both player and AI sides
-- [] Dependencies listed in `requirements.txt`
-- [] README is followed during setup and testing
-- [] Codebase is clean, modular, and understandable
-- [] Submission should include the Chat/LLM used Page link with the complete chat history.
