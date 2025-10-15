@@ -1,11 +1,5 @@
 # 🏓 Ping Pong – Pygame Edition
 
-A simple yet fun **Ping Pong (Pong)** game built using **Python** and **Pygame**.  
-This project allows you to play against the computer or a friend, with dynamic menus and configurable game modes (Best of 3, 5, or 7).
-
-
-# 🏓 Ping Pong – Pygame Edition
-
 A simple yet fun **Ping Pong (Pong)** game built using **Python** and **Pygame**.
 This project allows you to play against the computer or a friend, with dynamic menus and configurable game modes (Best of 3, 5, or 7).
 
@@ -93,7 +87,5 @@ The game automatically tracks the winner of each round and declares the overall 
 Pull requests are welcome!
 If you find bugs or have suggestions, feel free to open an issue or fork the repo.
 
-🪪 License
 
-This project is licensed under the MIT License.
 
